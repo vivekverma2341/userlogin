@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in — Email & Password Validation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <form autocomplete="off" id="form" class="card" novalidate>
+      <h1 class="title">Sign in</h1>
+
+      <label for="email" class="label">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        class="input"
+        placeholder="you@example.com"
+        required
+        aria-describedby="emailHelp emailError"
+      />
+      <div id="emailError" class="error" aria-live="polite"></div>
+      <div id="emailHelp" class="help">We'll never share your email.</div>
+
+      <label for="password" class="label">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        class="input"
+        placeholder="Enter your password"
+        required
+        aria-describedby="passwordRules passwordError"
+      />
+      <div id="passwordError" class="error" aria-live="polite"></div>
+
+      <ul id="passwordRules" class="password-rules" aria-hidden="false">
+        <li id="rule-length" class="rule">Minimum 8 characters</li>
+        <li id="rule-upper" class="rule">At least 1 uppercase letter</li>
+        <li id="rule-number" class="rule">At least 1 number</li>
+        <li id="rule-special" class="rule">At least 1 special character (!@#$%^&*)</li>
+      </ul>
+
+      <button id="submitBtn" type="submit" class="btn">Submit</button>
+
+      <div id="resultMessage" class="resultMessage" aria-live="polite"></div>
+
+    
+    </form>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

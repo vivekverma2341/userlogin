@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Acme — Premium Product</title>
+  <meta name="description" content="Premium landing page template with modern UI — hero, features, pricing, testimonials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+      --accent1: linear-gradient(135deg,#7c3aed,#06b6d4);
+      --accent2: linear-gradient(135deg,#ff7a59,#ffb86b);
+      --muted: #94a3b8;
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-blur: 10px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(800px 400px at 10% 10%, rgba(124,58,237,0.12), transparent 8%), radial-gradient(600px 300px at 90% 90%, rgba(6,182,212,0.08), transparent 10%),var(--bg);
+      color:#e6eef8; -webkit-font-smoothing:antialiased; padding:40px 24px;
+    }
+    .container{max-width:1200px;margin:0 auto}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{height:44px;width:44px;border-radius:10px;background:var(--accent1);display:flex;align-items:center;justify-content:center;font-weight:800}
+    .logo span{font-weight:800;color:#fff}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);padding:10px 16px;border-radius:10px;color:white;font-weight:700;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:48px 0}
+    .hero-left h1{font-size:44px;line-height:1.03;margin:0 0 16px}
+    .kicker{display:inline-block;background:linear-gradient(90deg,#11182700,#11182700);padding:6px 10px;border-radius:999px;color:#c7b8ff;font-weight:700;margin-bottom:12px}
+    .hero p{color:var(--muted);margin:0 0 24px}
+    .hero-ctas{display:flex;gap:12px}
+    .ghost{border:1px solid var(--glass-border);padding:10px 14px;border-radius:10px;color:var(--muted);background:transparent;text-decoration:none}
+
+    /* Card on right */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);padding:22px;border-radius:14px;backdrop-filter: blur(var(--glass-blur));box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .card h3{margin:0 0 8px}
+    .price{font-size:20px;font-weight:800}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:36px 0}
+    .feature{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--glass-border)}
+    .feature h4{margin:0 0 8px}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:18px;overflow:auto;padding-bottom:8px}
+    .test{min-width:260px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid var(--glass-border)}
+    .stars{color:#ffd166;margin-bottom:6px}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+    .plan{padding:20px;border-radius:14px;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00))}
+    .plan.best{box-shadow:0 18px 50px rgba(99,102,241,0.12);transform:translateY(-6px);border:1px solid rgba(124,58,237,0.28)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding-top:22px;margin-top:36px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{order:2}
+      .hero-left{order:1}
+      .pricing{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+    .cta-small{padding:8px 12px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><span>A</span></div>
+        <div>
+          <div style="font-weight:800">Action</div>
+          <div style="font-size:12px;color:var(--muted)">Design & Engineering</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a class="btn" href="#">Get Started</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="kicker">New · Enterprise ready</div>
+          <h1>Build trust. Move fast. Delight customers.</h1>
+          <p>Action helps teams deliver pixel-perfect experiences with performance-first engineering. Ship faster with design systems, observability, and secure defaults.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#pricing">Start free trial</a>
+            <a class="ghost" href="#features">Explore features</a>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="pill">99.99% uptime</div>
+            <div class="pill">GDPR-ready</div>
+            <div class="pill">24/7 support</div>
+          </div>
+        </div>
+
+        <aside class="hero-right card">
+          <h3>Premium Starter</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$29<span style="font-size:14px;font-weight:600">/mo</span></div>
+              <div class="muted">Billed monthly · Cancel anytime</div>
+            </div>
+            <div style="width:64px;height:64px;border-radius:12px;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff">★</div>
+          </div>
+
+          <ul style="margin:16px 0 0 16px;color:var(--muted)">
+            <li>Up to 3 seats</li>
+            <li>All core features</li>
+            <li>Email support</li>
+          </ul>
+
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <a class="btn" href="#">Buy now</a>
+            <a class="ghost" href="#">Compare plans</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" class="features">
+        <div class="feature">
+          <h4>Design system</h4>
+          <p>Prebuilt components and tokens so your product looks consistent across teams.</p>
+        </div>
+        <div class="feature">
+          <h4>Performance</h4>
+          <p>Optimized build pipeline and CDN-first architecture for sub-second pages.</p>
+        </div>
+        <div class="feature">
+          <h4>Security</h4>
+          <p>Role-based access control, encryption, and audit logging out of the box.</p>
+        </div>
+        <div class="feature">
+          <h4>Observability</h4>
+          <p>Full metrics, tracing, and error reporting integrated into your stack.</p>
+        </div>
+      </section>
+
+      <section id="testimonials">
+        <h3 style="margin:6px 0 14px">What customers say</h3>
+        <div class="testimonials">
+          <article class="test">
+            <div class="stars">★★★★★</div>
+            <p class="muted">"Switching to Acme cut our release time in half. The team's support is next level."</p>
+            <div style="margin-top:12px;font-weight:700">— Priya R, CTO</div>
+          </article>
+
+          <article class="test">
+            <div class="stars">★★★★★</div>
+            <p class="muted">"Beautiful components and incredible performance. Our bounce rate dropped 28%."</p>
+            <div style="margin-top:12px;font-weight:700">— Rohit S, Product Lead</div>
+          </article>
+
+          <article class="test">
+            <div class="stars">★★★★★</div>
+            <p class="muted">"Easy billing and enterprise features that actually work for distributed teams."</p>
+            <div style="margin-top:12px;font-weight:700">— Anjali M, Ops Manager</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pricing" style="margin-top:28px">
+        <h3 style="margin:0 0 12px">Pricing</h3>
+        <div class="pricing">
+          <div class="plan">
+            <div style="font-weight:800">Starter</div>
+            <div style="font-size:18px;margin:8px 0">Free</div>
+            <p class="muted">Basic components · Community support</p>
+            <div style="margin-top:12px"><a class="ghost cta-small" href="#">Select</a></div>
+          </div>
+
+          <div class="plan best">
+            <div style="font-weight:800">Pro</div>
+            <div style="font-size:18px;margin:8px 0">$29/mo</div>
+            <p class="muted">Everything in Starter + advanced features and SSO</p>
+            <div style="margin-top:12px"><a class="btn cta-small" href="#">Get Pro</a></div>
+          </div>
+
+          <div class="plan">
+            <div style="font-weight:800">Enterprise</div>
+            <div style="font-size:18px;margin:8px 0">Custom</div>
+            <p class="muted">Dedicated support, compliance &amp; SLAs</p>
+            <div style="margin-top:12px"><a class="ghost cta-small" href="#">Contact Sales</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; <span id="year"></span> Action — All rights reserved</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">Terms</a>
+        <a href="#" class="muted">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // small niceties
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal nav
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = a.getAttribute('href');
+        if(target.length>1){
+          e.preventDefault();
+          document.querySelector(target).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
