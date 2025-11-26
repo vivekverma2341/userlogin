@@ -37,21 +37,21 @@ form.addEventListener("submit", function (dets) {
 
     let isValid = true;
 
-    // EMAIL VALIDATION
+    
     if (!emailans) {
         document.querySelector("#emailError").textContent = "Email is incorrect";
         document.querySelector("#emailError").style.display = "initial";
         isValid = false;
     }
 
-    // PASSWORD VALIDATION
+    
     if (!passwordans) {
         document.querySelector("#passwordError").textContent = "Password is incorrect";
         document.querySelector("#passwordError").style.display = "initial";
         isValid = false;
     }
 
-    // SUCCESS MESSAGE
+    
     if (isValid) {
         document.querySelector("#resultMessage").textContent = "Everything is correct";
     }
